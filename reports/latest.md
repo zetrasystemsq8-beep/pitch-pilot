@@ -60,7 +60,10 @@ Even if the simulated test bets made money, the cautious (95%) estimate is not a
 - A good backtest does not prove future profit; only live paper results over many bets can say more.
 
 ## Searching for better settings (suggestions only)
-No tuning has been run. Start the workflow with the command "tune" to search for better settings (it takes a few minutes).
+Tried 36 combinations on the validation period, then checked the winner once on 3127 unseen test matches (2026-12-10 12:24).
+- Suggested: memory half-life 500 days, shrink 2, shots weight 0.4, Elo weight 0.3, market trust 75%.
+- Unseen test forecast score (log loss, lower is better): model alone 0.992, model plus market 0.980, bookmakers 0.978.
+- On the unseen matches the suggestion did not beat the bookmakers, so the bot should stay out of betting.
 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
