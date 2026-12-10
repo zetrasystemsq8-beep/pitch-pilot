@@ -6,10 +6,10 @@ export class ConfigError extends Error {}
 const n = (min = 0, max = Number.MAX_SAFE_INTEGER) => ['number', min, max];
 const SCHEMA = {
   initialBankroll: n(1, 1e12),
-  refresh: { currentSeasonResultsHours: n(0.1) },
+  refresh: { currentSeasonResultsHours: n(0.1), historySeasons: n(0, 8) },
   model: {
     halfLifeDays: n(7, 3650), shrinkGoals: n(0, 100), maxGoals: n(6, 20), lookbackDays: n(30, 3650), minLeagueMatches: n(10),
-    eloK: n(0, 100), eloHomeAdvantage: n(0, 300), eloWeight: n(0, 1), marketTrust: n(0, 1),
+    eloK: n(0, 100), eloHomeAdvantage: n(0, 300), eloWeight: n(0, 1), shotWeight: n(0, 1), marketTrust: n(0, 1),
   },
   selection: {
     minEv: n(0, 10), minProb: n(0, 1), maxOdds: n(1.1, 1000), minLeadHours: n(0), maxLeadHours: n(1),
@@ -21,6 +21,7 @@ const SCHEMA = {
   },
   settlement: { voidAfterDays: n(1, 60) },
   evaluation: { minBets: n(1), minPredictions: n(1) },
+  tuning: { stepDays: n(1, 60) },
   backtest: { warmupFraction: n(0.1, 0.9), validationFraction: n(0.05, 0.5), stepDays: n(1, 60), minBets: n(1) },
   http: { timeoutMs: n(1000), maxRetries: n(0, 10), backoffBaseMs: n(0), maxBackoffMs: n(0), runDeadlineMs: n(1000) },
 };

@@ -32,7 +32,21 @@ function backtestLines(bt) {
   return lines;
 }
 
-export function buildReport(state, config, { backtest = null } = {}) {
+function tuningLines(t) {
+  if (!t) return ['No tuning has been run. Start the workflow with the command "tune" to search for better settings (it takes a few minutes).'];
+  if (!t.ok) return [`The last tuning could not run: ${t.reason}.`];
+  const s = t.suggested;
+  const lines = [
+    `Tried ${t.combinationsTried} combinations on the validation period, then checked the winner once on ${s.testMatches} unseen test matches (${when(t.generatedAt)}).`,
+    `- Suggested: memory half-life ${s.halfLifeDays} days, shrink ${s.shrinkGoals}, shots weight ${s.shotWeight}, Elo weight ${s.eloWeight}, market trust ${Math.round(s.marketTrust * 100)}%.`,
+    `- Unseen test forecast score (log loss, lower is better): model alone ${num2(s.testLogLossModelOnly)}, model plus market ${num2(s.testLogLossWithMarket)}, bookmakers ${num2(s.testLogLossBookmakers)}.`,
+  ];
+  if (t.currentSetting) lines.push(`- Current setting on the same test matches: ${num2(t.currentSetting.testLogLoss)}.`);
+  lines.push(t.beatsBookmakersOnTest ? '- On the unseen matches the suggestion forecast better than the bookmakers. That is a good sign but still not proof, and it has NOT been applied.' : '- On the unseen matches the suggestion did not beat the bookmakers, so the bot should stay out of betting.');
+  return lines;
+}
+
+export function buildReport(state, config, { backtest = null, tuning = null } = {}) {
   const sym = config.currencySymbol;
   const money = (v) => naira(v, sym);
   const ev = evaluate(state, config);
@@ -114,6 +128,8 @@ export function buildReport(state, config, { backtest = null } = {}) {
 
   lines.push('', '## Model health (backtest on past matches)', ...backtestLines(backtest));
 
+  lines.push('', '## Searching for better settings (suggestions only)', ...tuningLines(tuning));
+
   lines.push('', '## Data health');
   const names = config.leagues.map((x) => x.name).join(', ');
   lines.push(
@@ -121,6 +137,8 @@ export function buildReport(state, config, { backtest = null } = {}) {
     '- Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.',
     `- Results stored: ${Object.keys(state.matches.byId).length} matches. Fixture list refreshed: ${state.fixtures.fetchedAt ? `${when(state.fixtures.fetchedAt)} UTC` : 'never'}.`,
   );
+  const d = last?.diag;
+  if (d) lines.push(`- Fixture file check: ${d.rows} rows, ${d.inOurLeagues} in our leagues, ${d.withOdds} with odds${d.badDates ? `, ${d.badDates} with unreadable dates` : ''}${d.from ? `, dates ${when(d.from).slice(0, 10)} to ${when(d.to).slice(0, 10)}` : ''}. Leagues in the file: ${d.divisionsSeen || 'none'}.`);
   for (const x of last?.notes ?? []) lines.push(`- Note: ${x}`);
   for (const x of last?.skipped ?? []) lines.push(`- Skipped: ${x}`);
   if (last?.errors?.length) lines.push('', '## Warnings (problems the bot ran into)', ...last.errors.map((x) => `- ${x}`));

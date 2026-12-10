@@ -29,6 +29,7 @@ npm run doctor        check the data source is reachable (needs internet)
 npm run sample        full offline demo on SYNTHETIC invented data
 npm start             one real run (data goes to the data/ folder)
 npm run backtest      walk-forward test on the stored past matches
+npm run tune          search for better model settings (suggestions only, nothing is applied)
 npm run report        print the report
 ```
 
@@ -37,3 +38,7 @@ State is stored on the `bot-state` branch by the GitHub workflow (never merge it
 ## Honesty rules
 
 Predictions are frozen the first time they are seen. History is only appended to. Missing data is shown as missing, never as zero. A strong-looking backtest is not proof; only many live paper bets, ideally beating the closing odds, would say more.
+
+## Tuning (suggestions only)
+
+`tune` tries combinations of the model's settings (how fast old matches fade, how much to trust small samples, whether to use shots on target, Elo weight, market trust). Each is scored on the validation period only. The winner is then scored once on newer matches that were never used to choose anything, next to the bookmakers. The report shows the suggestion; a person decides whether to apply it, and applying it means raising `model.version` so the backtest and the validation gate are run again.

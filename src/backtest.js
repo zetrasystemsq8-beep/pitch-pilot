@@ -57,7 +57,7 @@ export function runBacktest({ matches, config, now = Date.now() }) {
     const fits = new Map();
     for (const m of window) {
       if (!fits.has(m.div)) {
-        const past = sorted.filter((x) => x.div === m.div && x.t < ws && x.t >= ws - config.model.lookbackDays * DAY).map((x) => ({ h: x.h, a: x.a, hg: x.hg, ag: x.ag, t: x.t }));
+        const past = sorted.filter((x) => x.div === m.div && x.t < ws && x.t >= ws - config.model.lookbackDays * DAY).map((x) => ({ h: x.h, a: x.a, hg: x.hg, ag: x.ag, t: x.t, hst: x.stats?.hst, ast: x.stats?.ast }));
         fits.set(m.div, past.length >= config.model.minLeagueMatches ? fitLeague(past, ws, config.model) : null);
       }
       const fit = fits.get(m.div);
@@ -101,7 +101,7 @@ export function runBacktest({ matches, config, now = Date.now() }) {
 }
 
 /** A frozen copy of the Elo table so later updates do not change an earlier prediction. */
-function snapshotElo(elo) {
+export function snapshotElo(elo) {
   const copy = Object.create(Object.getPrototypeOf(elo));
   Object.assign(copy, elo);
   copy.ratings = new Map(elo.ratings);

@@ -93,15 +93,47 @@ export function parseFixtures(text, divisions) {
   return out;
 }
 
-export function createFootballData(http, now) {
+/** What is in the fixture file, so a report can show why "0 coming matches" happened. */
+export function diagnoseFixtures(text, divisions) {
+  const rows = parseCsv(text);
+  const wanted = new Set(divisions);
+  const divs = {};
+  let badDates = 0;
+  let inLeagues = 0;
+  let withOdds = 0;
+  const times = [];
+  for (const row of rows) {
+    divs[row.Div] = (divs[row.Div] ?? 0) + 1;
+    const t = parseKickoff(row.Date, row.Time);
+    if (t === null) badDates += 1;
+    if (wanted.has(row.Div)) {
+      inLeagues += 1;
+      if (t !== null) times.push(t);
+      if (odd(row.AvgH) !== null || odd(row.B365H) !== null) withOdds += 1;
+    }
+  }
+  times.sort((a, b) => a - b);
   return {
+    rows: rows.length, inOurLeagues: inLeagues, withOdds, badDates,
+    divisionsSeen: Object.entries(divs).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${k}:${v}`).join(' '),
+    columns: rows[0] ? Object.keys(rows[0]).length : 0,
+    from: times[0] ?? null, to: times.at(-1) ?? null,
+  };
+}
+
+export function createFootballData(http, now) {
+  const self = {
+    lastFixtureDiag: null,
     async season(code, div) {
       return parseResults(await http.getText('footballdata', `/mmz4281/${code}/${div}.csv`), div);
     },
     async fixtures(divisions) {
-      const found = parseFixtures(await http.getText('footballdata', '/fixtures.csv'), divisions);
+      const text = await http.getText('footballdata', '/fixtures.csv');
+      self.lastFixtureDiag = diagnoseFixtures(text, divisions);
+      const found = parseFixtures(text, divisions);
       const from = now() - DAY / 2;
       return found.filter((f) => f.t >= from);
     },
   };
+  return self;
 }

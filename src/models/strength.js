@@ -9,17 +9,30 @@ const EPS = 1e-9;
  * matches: [{ h, a, hg, ag, t }] known before `now` only. Newer matches count more (half-life in days).
  * Teams with few matches are pulled towards the league average (shrinkGoals acts like extra average games).
  */
-export function fitLeague(matches, now, { halfLifeDays = 200, shrinkGoals = 4, iterations = 200 } = {}) {
+export function fitLeague(matches, now, { halfLifeDays = 200, shrinkGoals = 4, iterations = 200, shotWeight = 0 } = {}) {
   const usable = matches.filter((m) => m.t < now);
   if (!usable.length) return null;
   const xi = Math.log(2) / halfLifeDays;
   const rows = usable.map((m) => ({ ...m, w: Math.exp(-xi * Math.max(0, now - m.t) / DAY) }));
+  // Optional: part of each match's "goals" is replaced by shots on target times the league's usual goals per
+  // shot on target. Shots are less lucky than goals, so this can make strength estimates steadier.
+  let conversion = null;
+  if (shotWeight > 0) {
+    const withShots = rows.filter((m) => Number.isFinite(m.hst) && Number.isFinite(m.ast));
+    const shots = sum(withShots, (m) => m.w * (m.hst + m.ast));
+    if (withShots.length >= 50 && shots > 0) conversion = sum(withShots, (m) => m.w * (m.hg + m.ag)) / shots;
+  }
+  for (const m of rows) {
+    const useShots = conversion !== null && Number.isFinite(m.hst) && Number.isFinite(m.ast);
+    m.eh = useShots ? (1 - shotWeight) * m.hg + shotWeight * m.hst * conversion : m.hg;
+    m.ea = useShots ? (1 - shotWeight) * m.ag + shotWeight * m.ast * conversion : m.ag;
+  }
   const names = [...new Set(rows.flatMap((m) => [m.h, m.a]))];
   const att = Object.fromEntries(names.map((n) => [n, 1]));
   const def = Object.fromEntries(names.map((n) => [n, 1]));
   const totalW = sum(rows, (m) => m.w);
-  const awayAvg = sum(rows, (m) => m.w * m.ag) / totalW;
-  const homeAvg = sum(rows, (m) => m.w * m.hg) / totalW;
+  const awayAvg = sum(rows, (m) => m.w * m.ea) / totalW;
+  const homeAvg = sum(rows, (m) => m.w * m.eh) / totalW;
   for (const n of names) def[n] = Math.max(awayAvg, 0.2);
   let home = homeAvg / Math.max(awayAvg, 0.2);
 
@@ -33,11 +46,11 @@ export function fitLeague(matches, now, { halfLifeDays = 200, shrinkGoals = 4, i
     let hd = 0;
     for (const m of rows) {
       // Home side: expected goals = home * att[h] * def[a]. Away side: att[a] * def[h].
-      num[m.h] += m.w * m.hg; den[m.h] += m.w * home * def[m.a];
-      num[m.a] += m.w * m.ag; den[m.a] += m.w * def[m.h];
-      dnum[m.a] += m.w * m.hg; dden[m.a] += m.w * home * att[m.h];
-      dnum[m.h] += m.w * m.ag; dden[m.h] += m.w * att[m.a];
-      hn += m.w * m.hg; hd += m.w * att[m.h] * def[m.a];
+      num[m.h] += m.w * m.eh; den[m.h] += m.w * home * def[m.a];
+      num[m.a] += m.w * m.ea; den[m.a] += m.w * def[m.h];
+      dnum[m.a] += m.w * m.eh; dden[m.a] += m.w * home * att[m.h];
+      dnum[m.h] += m.w * m.ea; dden[m.h] += m.w * att[m.a];
+      hn += m.w * m.eh; hd += m.w * att[m.h] * def[m.a];
     }
     // Half-way steps (geometric mean of old and new) keep the back-and-forth updates from oscillating.
     let change = 0;

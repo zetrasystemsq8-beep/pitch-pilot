@@ -8,6 +8,7 @@ import { createHttpClient } from './http.js';
 import { createFootballData, parseResults, parseFixtures, seasonCode } from './adapters/footballdata.js';
 import { runCycle } from './engine.js';
 import { runBacktest, validationStatus } from './backtest.js';
+import { runTuning } from './tuning.js';
 import { loadState, saveState, withLock, writeFileAtomic, newState, StateError } from './persistence.js';
 import { buildReport, shortSummary } from './reporter.js';
 import { makeWorld, fakeSources, sampleConfig } from './sample.js';
@@ -15,6 +16,7 @@ import { DAY, dayKey } from './util.js';
 
 const dataDir = () => process.env.PITCHPILOT_DATA_DIR || 'data';
 const BACKTEST_FILE = 'backtest.json';
+const TUNING_FILE = 'tuning.json';
 const BACKTEST_EVERY_DAYS = 7;
 
 export function liveSources(config, deps = {}) {
@@ -23,9 +25,9 @@ export function liveSources(config, deps = {}) {
   return { http, fd: createFootballData(http, now) };
 }
 
-async function readBacktest(dir) {
+async function readBacktest(dir, file = BACKTEST_FILE) {
   try {
-    return JSON.parse(await readFile(join(dir, BACKTEST_FILE), 'utf8'));
+    return JSON.parse(await readFile(join(dir, file), 'utf8'));
   } catch {
     return null;
   }
@@ -41,7 +43,7 @@ export async function backtestNow({ state, config, dir, now }) {
 async function writeReports(dir, state, config, now, backtest) {
   const reports = join(dir, 'reports');
   await mkdir(reports, { recursive: true });
-  const text = buildReport(state, config, { backtest });
+  const text = buildReport(state, config, { backtest, tuning: await readBacktest(dir, TUNING_FILE) });
   const monday = new Date(Math.floor((now - 4 * DAY) / (7 * DAY)) * 7 * DAY + 4 * DAY);
   await writeFileAtomic(join(reports, 'latest.md'), text);
   await writeFileAtomic(join(reports, `daily-${dayKey(now)}.md`), text);
@@ -128,10 +130,22 @@ export async function main(argv = process.argv.slice(2)) {
       });
       return 0;
     }
+    case 'tune': {
+      const dir = dataDir();
+      await withLock(dir, async () => {
+        const { state } = await loadState(dir, config, Date.now());
+        const result = runTuning({ matches: Object.values(state.matches.byId), config, now: Date.now() });
+        await mkdir(dir, { recursive: true });
+        await writeFileAtomic(join(dir, TUNING_FILE), `${JSON.stringify(result)}\n`);
+        console.log(result.ok ? `Tuning done: ${result.combinationsTried} combinations tried. Nothing was applied.` : `Tuning could not run: ${result.reason}`);
+        await writeReports(dir, state, config, Date.now(), await readBacktest(dir));
+      });
+      return 0;
+    }
     case 'report': {
       const dir = dataDir();
       const { state } = await loadState(dir, config, Date.now());
-      console.log(buildReport(state, config, { backtest: await readBacktest(dir) }));
+      console.log(buildReport(state, config, { backtest: await readBacktest(dir), tuning: await readBacktest(dir, TUNING_FILE) }));
       return 0;
     }
     case 'doctor': return (await doctor(config)) ? 0 : 1;

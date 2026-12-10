@@ -17,8 +17,10 @@ export function outcomeOf(market, selection, hg, ag) {
 async function refreshResults({ state, sources, config, now, notes, errors }) {
   const cur = seasonCode(now);
   const hours = config.refresh.currentSeasonResultsHours;
+  const codes = [cur];
+  for (let i = 0; i < config.refresh.historySeasons; i += 1) codes.push(previousSeasonCode(codes.at(-1)));
   for (const league of config.leagues) {
-    for (const code of [cur, previousSeasonCode(cur)]) {
+    for (const code of codes) {
       const key = `${league.div}|${code}`;
       const last = state.matches.fetched[key];
       if (last !== undefined && (code !== cur || now - last < hours * HOUR)) continue;
@@ -92,7 +94,7 @@ export async function runCycle({ state, sources, config, now, validation = { ok:
   const names = Object.fromEntries(config.leagues.map((l) => [l.div, l.name]));
   const fitFor = (div) => {
     if (!fits.has(div)) {
-      const rows = known.filter((m) => m.div === div && m.t >= lookbackFrom).map((m) => ({ h: m.h, a: m.a, hg: m.hg, ag: m.ag, t: m.t }));
+      const rows = known.filter((m) => m.div === div && m.t >= lookbackFrom).map((m) => ({ h: m.h, a: m.a, hg: m.hg, ag: m.ag, t: m.t, hst: m.stats?.hst, ast: m.stats?.ast }));
       fits.set(div, rows.length >= config.model.minLeagueMatches ? fitLeague(rows, now, config.model) : null);
     }
     return fits.get(div);
@@ -141,8 +143,9 @@ export async function runCycle({ state, sources, config, now, validation = { ok:
 
   const shown = [...candidates].filter((c) => c.ev !== undefined)
     .sort((a, b) => (b.decision === 'ACCEPT') - (a.decision === 'ACCEPT') || b.ev - a.ev).slice(0, 25);
+  const diag = sources.fd.lastFixtureDiag ?? null;
   rt.last = {
-    at: now, fixturesSeen: upcoming.length, fixturesFresh, candidates: candidates.length,
+    diag, at: now, fixturesSeen: upcoming.length, fixturesFresh, candidates: candidates.length,
     accepted: accepted.length, opened: opened.length, settled: settled.length, scored,
     validation, rejectedReasons: countReasons(candidates), top: shown.map(compact), notes: [...new Set(notes)].slice(0, 10),
     skipped: [...new Set(skipped)].slice(0, 10), errors: [...new Set(errors)].slice(0, 10),

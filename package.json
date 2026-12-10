@@ -4,7 +4,9 @@
   "description": "Football analysis and PAPER-TRADING simulator. No bookmaker accounts, no real money.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/main.js run",
     "test": "node --test",
@@ -13,6 +15,7 @@
     "sample": "node src/main.js sample",
     "report": "node src/main.js report",
     "backtest": "node src/main.js backtest",
-    "reset": "node src/main.js reset"
+    "reset": "node src/main.js reset",
+    "tune": "node src/main.js tune"
   }
 }

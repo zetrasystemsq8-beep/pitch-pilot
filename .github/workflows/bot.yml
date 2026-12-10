@@ -10,7 +10,7 @@ on:
         description: What to do
         type: choice
         default: run
-        options: [run, doctor, backtest, report, reset-portfolio]
+        options: [run, doctor, backtest, tune, report, reset-portfolio]
 
 permissions: {}
 
@@ -45,7 +45,7 @@ jobs:
           COMMAND: ${{ inputs.command || 'run' }}
         run: |
           case "$COMMAND" in
-            run|doctor|backtest) node src/main.js "$COMMAND" ;;
+            run|doctor|backtest|tune) node src/main.js "$COMMAND" ;;
             report) node src/main.js report | tee -a "$GITHUB_STEP_SUMMARY" ;;
             reset-portfolio) node src/main.js reset --confirm ;;
             *) echo "Unknown command"; exit 1 ;;

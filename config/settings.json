@@ -18,18 +18,19 @@
     { "div": "G1", "name": "Greek Super League" }
   ],
 
-  "refresh": { "currentSeasonResultsHours": 6 },
+  "refresh": { "currentSeasonResultsHours": 6, "historySeasons": 3 },
 
   "model": {
-    "version": "dc-elo-1",
+    "version": "dc-elo-2",
     "halfLifeDays": 200,
     "shrinkGoals": 4,
     "maxGoals": 10,
-    "lookbackDays": 730,
+    "lookbackDays": 1100,
     "minLeagueMatches": 150,
     "eloK": 20,
     "eloHomeAdvantage": 60,
     "eloWeight": 0.15,
+    "shotWeight": 0,
     "marketTrust": 0.5
   },
 
@@ -59,6 +60,8 @@
   "settlement": { "voidAfterDays": 4 },
 
   "evaluation": { "minBets": 300, "minPredictions": 300 },
+
+  "tuning": { "stepDays": 14, "halfLifeDays": [120, 250, 500], "shrinkGoals": [2, 6], "shotWeight": [0, 0.4], "eloWeight": [0, 0.15, 0.3], "marketTrust": [0, 0.25, 0.5, 0.75] },
 
   "backtest": { "warmupFraction": 0.5, "validationFraction": 0.25, "stepDays": 7, "minBets": 100 },
 
