@@ -13,13 +13,14 @@ const small = (c) => { c.tuning = { stepDays: 14, halfLifeDays: [120, 400], shri
 
 test('tuning picks settings using the validation period and reports the unseen test period separately', () => {
   const { world, config } = syntheticSetup({ change: small });
+  const before = config.model.halfLifeDays;
   const result = runTuning({ matches: matchesOf(world), config, now: NOW });
   assert.equal(result.ok, true);
   assert.equal(result.combinationsTried, 8);
   assert.ok(result.suggested.testMatches > 50);
   assert.ok(result.suggested.testLogLossBookmakers > 0.5 && result.suggested.testLogLossBookmakers < 1.5);
   assert.match(result.note, /Nothing has been applied/);
-  assert.equal(config.model.halfLifeDays, 200, 'settings are never changed by tuning');
+  assert.equal(config.model.halfLifeDays, before, 'settings are never changed by tuning');
 });
 
 test('tuning cannot see the test period when choosing: changing test results does not change the choice', () => {

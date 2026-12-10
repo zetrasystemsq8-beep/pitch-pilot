@@ -33,7 +33,7 @@ npm run tune          search for better model settings (suggestions only, nothin
 npm run report        print the report
 ```
 
-State is stored on the `bot-state` branch by the GitHub workflow (never merge it into `main`). The workflow runs every 3 hours and can be started by hand from the Actions tab (`run`, `doctor`, `backtest`, `report`, `reset-portfolio`).
+State is stored on the `bot-state` branch by the GitHub workflow (never merge it into `main`). The workflow runs once a day and can be started by hand from the Actions tab (`run`, `doctor`, `backtest`, `report`, `reset-portfolio`).
 
 ## Honesty rules
 
@@ -42,3 +42,5 @@ Predictions are frozen the first time they are seen. History is only appended to
 ## Tuning (suggestions only)
 
 `tune` tries combinations of the model's settings (how fast old matches fade, how much to trust small samples, whether to use shots on target, Elo weight, market trust). Each is scored on the validation period only. The winner is then scored once on newer matches that were never used to choose anything, next to the bookmakers. The report shows the suggestion; a person decides whether to apply it, and applying it means raising `model.version` so the backtest and the validation gate are run again.
+
+Model version `dc-elo-3` applies the settings the tuning suggested on 2026-12-10 (memory half-life 500 days, shrink 2, shots weight 0.4, Elo weight 0.3, market trust 75%). On unseen matches this still did not beat the bookmakers (0.980 against 0.978), so the validation gate keeps betting off.

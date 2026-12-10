@@ -2,8 +2,9 @@ name: PitchPilot bot (paper trading)
 
 on:
   schedule:
-    # Football data changes slowly, so every 3 hours is plenty and keeps the load light.
-    - cron: '17 */3 * * *'
+    # The bot is not betting, and each prediction is saved the first time a match appears,
+    # so once a day is plenty and keeps the load light.
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       command:

@@ -21,17 +21,17 @@
   "refresh": { "currentSeasonResultsHours": 6, "historySeasons": 3 },
 
   "model": {
-    "version": "dc-elo-2",
-    "halfLifeDays": 200,
-    "shrinkGoals": 4,
+    "version": "dc-elo-3",
+    "halfLifeDays": 500,
+    "shrinkGoals": 2,
     "maxGoals": 10,
     "lookbackDays": 1100,
     "minLeagueMatches": 150,
     "eloK": 20,
     "eloHomeAdvantage": 60,
-    "eloWeight": 0.15,
-    "shotWeight": 0,
-    "marketTrust": 0.5
+    "eloWeight": 0.3,
+    "shotWeight": 0.4,
+    "marketTrust": 0.75
   },
 
   "selection": {
@@ -61,7 +61,7 @@
 
   "evaluation": { "minBets": 300, "minPredictions": 300 },
 
-  "tuning": { "stepDays": 14, "halfLifeDays": [120, 250, 500], "shrinkGoals": [2, 6], "shotWeight": [0, 0.4], "eloWeight": [0, 0.15, 0.3], "marketTrust": [0, 0.25, 0.5, 0.75] },
+  "tuning": { "stepDays": 14, "halfLifeDays": [250, 500, 800], "shrinkGoals": [1, 2, 4], "shotWeight": [0, 0.4], "eloWeight": [0.15, 0.3, 0.45], "marketTrust": [0.5, 0.75, 0.9] },
 
   "backtest": { "warmupFraction": 0.5, "validationFraction": 0.25, "stepDays": 7, "minBets": 100 },
 
