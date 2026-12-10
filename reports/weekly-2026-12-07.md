@@ -1,6 +1,6 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-10 12:22 UTC. The bot has run 2 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-10 12:36 UTC. The bot has run 3 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
@@ -43,17 +43,17 @@ No matches with usable odds were found.
   - passed: losses stay small (the biggest fall from the peak stays under 25%)
 
 ## Model health (backtest on past matches)
-Tested 6353 past matches in time order (3215 for validation, 3138 unseen test). Model version dc-elo-2, run 2026-12-10 12:22.
+Tested 6353 past matches in time order (3215 for validation, 3138 unseen test). Model version dc-elo-3, run 2026-12-10 12:36.
 
 | Model version | Test: forecast score (log loss) | Bookmakers on the same matches | Test: simulated bets | Test: yield |
 |---|---|---|---|---|
-| goals model only | 0.997 | 0.978 | 2694 | -11.6% |
-| goals model + Elo | 0.996 | 0.978 | 2629 | -11.2% |
-| live setting (goals + Elo + market) | 0.996 | 0.978 | 652 | -16.0% |
+| goals model only | 0.994 | 0.978 | 2600 | -11.4% |
+| goals model + Elo | 0.992 | 0.978 | 2473 | -12.3% |
+| live setting (goals + Elo + market) | 0.992 | 0.978 | 51 | -28.6% |
 
 Best on the validation period: live setting (goals + Elo + market).
 On the unseen test matches the live setting forecast WORSE than the bookmakers. Its bets should not be trusted until that changes.
-Even if the simulated test bets made money, the cautious (95%) estimate is not above zero, so it could be luck.
+Only 51 simulated test bets: too few to say anything about profit.
 
 - Past odds are an average of several bookmakers, not a price anyone was sure to get.
 - No injury, suspension or line-up information is available, so the model cannot see them.
@@ -68,7 +68,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13684 matches. Fixture list refreshed: 2026-12-10 12:22 UTC.
+- Results stored: 13684 matches. Fixture list refreshed: 2026-12-10 12:36 UTC.
 - Fixture file check: 38 rows, 12 in our leagues, 12 with odds, dates 2026-12-08 to 2026-12-09. Leagues in the file: E1:12 EC:12 I2:10 SP2:3 E2:1.
 
 ## Words explained
@@ -79,7 +79,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 - **Expected value (EV):** The average profit per 1 staked if the bot's chance is right. The bot only bets when it is at least 5%.
 - **Goals model:** A statistical model (Poisson with the Dixon-Coles correction) that turns each team's recent scoring and defending into the chance of every possible score. Newer matches count more than old ones.
 - **Elo rating:** A strength score for each team that goes up after wins and down after losses, by more when the result is a surprise. It is mixed in with the goals model.
-- **Market trust:** How much the bot leans on the bookmakers' prices rather than only its own model: 50%. Markets are hard to beat, so the bot stays close to them.
+- **Market trust:** How much the bot leans on the bookmakers' prices rather than only its own model: 75%. Markets are hard to beat, so the bot stays close to them.
 - **Stake:** The pretend money put on one bet: a quarter of the Kelly amount, never more than 2% of the bankroll, and at least ₦10.
 - **Kelly:** A formula for how much to stake when you think you have an edge. The bot uses only a fraction of it because its chances are estimates and can be wrong.
 - **Bankroll:** All the pretend money: cash plus the stakes still riding on matches that have not finished.
