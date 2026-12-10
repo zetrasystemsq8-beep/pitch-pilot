@@ -1,0 +1,58 @@
+name: PitchPilot bot (paper trading)
+
+on:
+  schedule:
+    # Football data changes slowly, so every 3 hours is plenty and keeps the load light.
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      command:
+        description: What to do
+        type: choice
+        default: run
+        options: [run, doctor, backtest, report, reset-portfolio]
+
+permissions: {}
+
+concurrency:
+  group: pitchpilot-state
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # needed to push the bot-state branch
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate configuration
+        run: npm run validate
+
+      - name: Restore saved state
+        id: restore
+        run: bash scripts/state-restore.sh
+
+      - name: Run PitchPilot
+        env:
+          COMMAND: ${{ inputs.command || 'run' }}
+        run: |
+          case "$COMMAND" in
+            run|doctor|backtest) node src/main.js "$COMMAND" ;;
+            report) node src/main.js report | tee -a "$GITHUB_STEP_SUMMARY" ;;
+            reset-portfolio) node src/main.js reset --confirm ;;
+            *) echo "Unknown command"; exit 1 ;;
+          esac
+
+      - name: Save state
+        if: ${{ always() && steps.restore.outcome == 'success' }}
+        env:
+          ALLOW_EMPTY_STATE: ${{ inputs.command == 'reset-portfolio' && '1' || '0' }}
+        run: bash scripts/state-save.sh

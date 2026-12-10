@@ -1,0 +1,7 @@
+node_modules/
+# Live state is kept on the bot-state branch, never on main.
+data/*
+!data/.gitkeep
+.env
+*.zip
+*.log

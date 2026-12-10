@@ -1,0 +1,75 @@
+{
+  "project": "PitchPilot",
+  "currencySymbol": "₦",
+  "initialBankroll": 1000,
+
+  "leagues": [
+    { "div": "E0", "name": "English Premier League" },
+    { "div": "E1", "name": "English Championship" },
+    { "div": "SP1", "name": "Spanish La Liga" },
+    { "div": "I1", "name": "Italian Serie A" },
+    { "div": "D1", "name": "German Bundesliga" },
+    { "div": "F1", "name": "French Ligue 1" },
+    { "div": "N1", "name": "Dutch Eredivisie" },
+    { "div": "B1", "name": "Belgian Pro League" },
+    { "div": "P1", "name": "Portuguese Primeira Liga" },
+    { "div": "T1", "name": "Turkish Super Lig" },
+    { "div": "SC0", "name": "Scottish Premiership" },
+    { "div": "G1", "name": "Greek Super League" }
+  ],
+
+  "refresh": { "currentSeasonResultsHours": 6 },
+
+  "model": {
+    "version": "dc-elo-1",
+    "halfLifeDays": 200,
+    "shrinkGoals": 4,
+    "maxGoals": 10,
+    "lookbackDays": 730,
+    "minLeagueMatches": 150,
+    "eloK": 20,
+    "eloHomeAdvantage": 60,
+    "eloWeight": 0.15,
+    "marketTrust": 0.5
+  },
+
+  "selection": {
+    "markets": ["1X2", "OU2.5"],
+    "minEv": 0.05,
+    "minProb": 0.15,
+    "maxOdds": 8,
+    "requireValidation": true,
+    "minLeadHours": 2,
+    "maxLeadHours": 96,
+    "minTeamGames": 8,
+    "minCompleteness": 0.8,
+    "maxDisagreement": 0.12
+  },
+
+  "staking": {
+    "kellyFraction": 0.25,
+    "maxStakePct": 2,
+    "minStake": 10,
+    "roundTo": 1,
+    "maxMatchExposurePct": 4,
+    "maxDailyExposurePct": 10,
+    "maxOpenExposurePct": 30
+  },
+
+  "settlement": { "voidAfterDays": 4 },
+
+  "evaluation": { "minBets": 300, "minPredictions": 300 },
+
+  "backtest": { "warmupFraction": 0.5, "validationFraction": 0.25, "stepDays": 7, "minBets": 100 },
+
+  "http": { "timeoutMs": 15000, "maxRetries": 2, "backoffBaseMs": 1000, "maxBackoffMs": 15000, "runDeadlineMs": 170000 },
+
+  "sources": {
+    "footballdata": {
+      "baseUrl": "https://www.football-data.co.uk",
+      "requestsPerMinute": 40,
+      "maxRequestsPerRun": 60,
+      "minGapMs": 700
+    }
+  }
+}
