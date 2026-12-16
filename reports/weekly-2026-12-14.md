@@ -1,12 +1,11 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-16 02:19 UTC. The bot has run 9 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-16 17:13 UTC. The bot has run 10 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 1 coming matches and priced 5 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
-- The most common reasons for saying no: expected profit too small (5).
+- This run looked at 0 coming matches and priced 0 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -24,21 +23,7 @@ None.
 None yet.
 
 ## Best candidates this run
-- **REJECT** Atromitos v AEK (Greek Super League, 2026-12-16 17:00 UTC): under 2.5 goals at 2.08. expected profit -2.0% is below the 5% needed.
-  - Why: expected goals 0.80 for Atromitos against 1.68 for AEK; model says 55%, market says 45% (margin removed), bot uses 47%; Elo ratings 1459 against 1761.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 10 points.
-- **REJECT** Atromitos v AEK (Greek Super League, 2026-12-16 17:00 UTC): draw at 4.26. expected profit -2.1% is below the 5% needed.
-  - Why: expected goals 0.80 for Atromitos against 1.68 for AEK; model says 27%, market says 21% (margin removed), bot uses 23%; Elo ratings 1459 against 1761.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
-- **REJECT** Atromitos v AEK (Greek Super League, 2026-12-16 17:00 UTC): away win at 1.46. expected profit -9.6% is below the 5% needed.
-  - Why: expected goals 0.80 for Atromitos against 1.68 for AEK; model says 60%, market says 63% (margin removed), bot uses 62%; Elo ratings 1459 against 1761.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
-- **REJECT** Atromitos v AEK (Greek Super League, 2026-12-16 17:00 UTC): over 2.5 goals at 1.67. expected profit -11.7% is below the 5% needed.
-  - Why: expected goals 0.80 for Atromitos against 1.68 for AEK; model says 45%, market says 55% (margin removed), bot uses 53%; Elo ratings 1459 against 1761.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 10 points.
-- **REJECT** Atromitos v AEK (Greek Super League, 2026-12-16 17:00 UTC): home win at 5.79. expected profit -12.4% is below the 5% needed.
-  - Why: expected goals 0.80 for Atromitos against 1.68 for AEK; model says 13%, market says 16% (margin removed), bot uses 15%; Elo ratings 1459 against 1761.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
+No matches with usable odds were found.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -83,7 +68,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13790 matches. Fixture list refreshed: 2026-12-16 02:19 UTC.
+- Results stored: 13790 matches. Fixture list refreshed: 2026-12-16 17:13 UTC.
 - Fixture file check: 9 rows, 1 in our leagues, 1 with odds, dates 2026-12-16 to 2026-12-16. Leagues in the file: E2:3 E3:2 G1:1 SC1:1 SC2:1 SC3:1.
 
 ## Words explained
