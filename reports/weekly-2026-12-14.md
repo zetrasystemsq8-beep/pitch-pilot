@@ -1,6 +1,6 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-16 17:13 UTC. The bot has run 10 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-17 13:03 UTC. The bot has run 11 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
@@ -32,8 +32,8 @@ No matches with usable odds were found.
 - Hit rate: n/a. Average odds: n/a
 - Cautious estimate of the yield (95% sure it is at least this): not enough data yet
 - Price versus the closing odds (positive is good): not enough data yet
-- Forecast quality on 98 finished matches: Brier 0.584, log loss 0.978, picked the right result 47% of the time.
-- Against the bookmakers on the 98 matches that had odds: model log loss 0.978, bookmakers 0.961 (lower wins).
+- Forecast quality on 99 finished matches: Brier 0.580, log loss 0.973, picked the right result 47% of the time.
+- Against the bookmakers on the 99 matches that had odds: model log loss 0.973, bookmakers 0.956 (lower wins).
 - Checks that must all pass before the strategy counts as proven:
   - not yet: enough settled bets (0 of the 300 needed)
   - not yet: the bets made money (total profit is above zero)
@@ -43,17 +43,17 @@ No matches with usable odds were found.
   - passed: losses stay small (the biggest fall from the peak stays under 25%)
 
 ## Model health (backtest on past matches)
-Tested 6353 past matches in time order (3215 for validation, 3138 unseen test). Model version dc-elo-3, run 2026-12-10 12:36.
+Tested 6357 past matches in time order (3212 for validation, 3145 unseen test). Model version dc-elo-3, run 2026-12-17 13:03.
 
 | Model version | Test: forecast score (log loss) | Bookmakers on the same matches | Test: simulated bets | Test: yield |
 |---|---|---|---|---|
-| goals model only | 0.994 | 0.978 | 2600 | -11.4% |
-| goals model + Elo | 0.992 | 0.978 | 2473 | -12.3% |
-| live setting (goals + Elo + market) | 0.992 | 0.978 | 51 | -28.6% |
+| goals model only | 0.994 | 0.979 | 2649 | -10.3% |
+| goals model + Elo | 0.992 | 0.979 | 2516 | -11.4% |
+| live setting (goals + Elo + market) | 0.992 | 0.979 | 55 | -33.8% |
 
 Best on the validation period: live setting (goals + Elo + market).
 On the unseen test matches the live setting forecast WORSE than the bookmakers. Its bets should not be trusted until that changes.
-Only 51 simulated test bets: too few to say anything about profit.
+Only 55 simulated test bets: too few to say anything about profit.
 
 - Past odds are an average of several bookmakers, not a price anyone was sure to get.
 - No injury, suspension or line-up information is available, so the model cannot see them.
@@ -68,7 +68,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13790 matches. Fixture list refreshed: 2026-12-16 17:13 UTC.
+- Results stored: 13791 matches. Fixture list refreshed: 2026-12-17 13:03 UTC.
 - Fixture file check: 9 rows, 1 in our leagues, 1 with odds, dates 2026-12-16 to 2026-12-16. Leagues in the file: E2:3 E3:2 G1:1 SC1:1 SC2:1 SC3:1.
 
 ## Words explained
