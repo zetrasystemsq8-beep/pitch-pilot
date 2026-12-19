@@ -1,11 +1,12 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-18 12:44 UTC. The bot has run 12 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-19 12:06 UTC. The bot has run 13 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 0 coming matches and priced 0 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- This run looked at 89 coming matches and priced 445 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- The most common reasons for saying no: expected profit too small (440); kick-off too close (45); chance too small (21); model and bookmakers disagree too much (17); odds too long (13).
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -23,7 +24,21 @@ None.
 None yet.
 
 ## Best candidates this run
-No matches with usable odds were found.
+- **REJECT** Man City v Hull (English Premier League, 2026-12-19 15:00 UTC): draw at 6.47. the model is not validated yet: on unseen matches the model forecasts worse than the bookmakers.
+  - Why: expected goals 1.90 for Man City against 0.93 for Hull; model says 24%, market says 15% (margin removed), bot uses 17%; Elo ratings 1720 against 1562.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 10 points.
+- **REJECT** La Coruna v Real Madrid (Spanish La Liga, 2026-12-20 20:00 UTC): home win at 10.27. odds of 10.27 are above the 8 limit (long shots are too unreliable); chance of 11% is below the 15% minimum.
+  - Why: expected goals 0.99 for La Coruna against 2.08 for Real Madrid; model says 15%, market says 9% (margin removed), bot uses 11%; Elo ratings 1501 against 1787.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
+- **REJECT** Olympiakos v Panetolikos (Greek Super League, 2026-12-20 15:00 UTC): draw at 8.81. odds of 8.81 are above the 8 limit (long shots are too unreliable); chance of 12% is below the 15% minimum.
+  - Why: expected goals 2.27 for Olympiakos against 0.45 for Panetolikos; model says 17%, market says 10% (margin removed), bot uses 12%; Elo ratings 1788 against 1416.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 7 points.
+- **REJECT** Man City v Hull (English Premier League, 2026-12-19 15:00 UTC): away win at 9.55. odds of 9.55 are above the 8 limit (long shots are too unreliable); chance of 11% is below the 15% minimum.
+  - Why: expected goals 1.90 for Man City against 0.93 for Hull; model says 15%, market says 10% (margin removed), bot uses 11%; Elo ratings 1720 against 1562.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
+- **REJECT** La Coruna v Real Madrid (Spanish La Liga, 2026-12-20 20:00 UTC): draw at 6.57. the model is not validated yet: on unseen matches the model forecasts worse than the bookmakers.
+  - Why: expected goals 0.99 for La Coruna against 2.08 for Real Madrid; model says 21%, market says 14% (margin removed), bot uses 16%; Elo ratings 1501 against 1787.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 7 points.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -68,8 +83,8 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13791 matches. Fixture list refreshed: 2026-12-18 12:44 UTC.
-- Fixture file check: 9 rows, 1 in our leagues, 1 with odds, dates 2026-12-16 to 2026-12-16. Leagues in the file: E2:3 E3:2 G1:1 SC1:1 SC2:1 SC3:1.
+- Results stored: 13791 matches. Fixture list refreshed: 2026-12-19 12:06 UTC.
+- Fixture file check: 179 rows, 98 in our leagues, 98 with odds, dates 2026-12-18 to 2026-12-21. Leagues in the file: E1:12 E2:12 E3:12 EC:12 SP2:11 E0:10 I1:10 I2:10.
 
 ## Words explained
 - **Paper trading:** Practice only. The bot uses pretend money and never touches a bookmaker, so nothing here can win or lose real money.
