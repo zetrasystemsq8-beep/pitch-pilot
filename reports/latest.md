@@ -1,12 +1,12 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-20 12:15 UTC. The bot has run 14 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-21 15:20 UTC. The bot has run 15 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 39 coming matches and priced 195 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
-- The most common reasons for saying no: expected profit too small (192); kick-off too close (50); chance too small (13); model and bookmakers disagree too much (12); odds too long (9).
+- This run looked at 5 coming matches and priced 25 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- The most common reasons for saying no: expected profit too small (25); kick-off too close (5); chance too small (2); odds too long (2); model and bookmakers disagree too much (2).
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -24,21 +24,21 @@ None.
 None yet.
 
 ## Best candidates this run
-- **REJECT** La Coruna v Real Madrid (Spanish La Liga, 2026-12-20 20:00 UTC): home win at 10.27. odds of 10.27 are above the 8 limit (long shots are too unreliable); chance of 11% is below the 15% minimum.
-  - Why: expected goals 0.99 for La Coruna against 2.08 for Real Madrid; model says 15%, market says 9% (margin removed), bot uses 11%; Elo ratings 1501 against 1787.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
-- **REJECT** Olympiakos v Panetolikos (Greek Super League, 2026-12-20 15:00 UTC): draw at 8.81. odds of 8.81 are above the 8 limit (long shots are too unreliable); chance of 12% is below the 15% minimum.
-  - Why: expected goals 2.27 for Olympiakos against 0.45 for Panetolikos; model says 17%, market says 10% (margin removed), bot uses 12%; Elo ratings 1788 against 1416.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 7 points.
-- **REJECT** La Coruna v Real Madrid (Spanish La Liga, 2026-12-20 20:00 UTC): draw at 6.57. the model is not validated yet: on unseen matches the model forecasts worse than the bookmakers.
-  - Why: expected goals 0.99 for La Coruna against 2.08 for Real Madrid; model says 21%, market says 14% (margin removed), bot uses 16%; Elo ratings 1501 against 1787.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 7 points.
-- **REJECT** Trabzonspor v Kocaelispor (Turkish Super Lig, 2026-12-21 17:00 UTC): under 2.5 goals at 2.29. expected profit 4.3% is below the 5% needed; the model and the market disagree by 20 points, which usually means the model is missing something.
+- **REJECT** Trabzonspor v Kocaelispor (Turkish Super Lig, 2026-12-21 17:00 UTC): under 2.5 goals at 2.29. kick-off is less than 2 hour away; expected profit 4.3% is below the 5% needed; the model and the market disagree by 20 points, which usually means the model is missing something.
   - Why: expected goals 1.45 for Trabzonspor against 0.81 for Kocaelispor; model says 61%, market says 41% (margin removed), bot uses 46%; Elo ratings 1711 against 1537.
   - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 20 points.
-- **REJECT** Atalanta v Napoli (Italian Serie A, 2026-12-20 19:45 UTC): under 2.5 goals at 2.65. expected profit 4.2% is below the 5% needed; the model and the market disagree by 16 points, which usually means the model is missing something.
-  - Why: expected goals 1.31 for Atalanta against 1.31 for Napoli; model says 51%, market says 35% (margin removed), bot uses 39%; Elo ratings 1595 against 1627.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 16 points.
+- **REJECT** Rio Ave v Benfica (Portuguese Primeira Liga, 2026-12-21 18:45 UTC): home win at 15.88. odds of 15.88 are above the 8 limit (long shots are too unreliable); chance of 7% is below the 15% minimum; expected profit 4.0% is below the 5% needed.
+  - Why: expected goals 0.86 for Rio Ave against 2.56 for Benfica; model says 9%, market says 6% (margin removed), bot uses 7%; Elo ratings 1422 against 1839.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
+- **REJECT** Rio Ave v Benfica (Portuguese Primeira Liga, 2026-12-21 18:45 UTC): draw at 8.74. odds of 8.74 are above the 8 limit (long shots are too unreliable); chance of 12% is below the 15% minimum; expected profit 1.9% is below the 5% needed.
+  - Why: expected goals 0.86 for Rio Ave against 2.56 for Benfica; model says 15%, market says 11% (margin removed), bot uses 12%; Elo ratings 1422 against 1839.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
+- **REJECT** Trabzonspor v Kocaelispor (Turkish Super Lig, 2026-12-21 17:00 UTC): draw at 4.49. kick-off is less than 2 hour away; expected profit 1.1% is below the 5% needed.
+  - Why: expected goals 1.45 for Trabzonspor against 0.81 for Kocaelispor; model says 29%, market says 20% (margin removed), bot uses 23%; Elo ratings 1711 against 1537.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 8 points.
+- **REJECT** Rio Ave v Benfica (Portuguese Primeira Liga, 2026-12-21 18:45 UTC): under 2.5 goals at 3.62. expected profit 0.1% is below the 5% needed.
+  - Why: expected goals 0.86 for Rio Ave against 2.56 for Benfica; model says 34%, market says 26% (margin removed), bot uses 28%; Elo ratings 1422 against 1839.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 8 points.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -83,7 +83,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13791 matches. Fixture list refreshed: 2026-12-20 12:15 UTC.
+- Results stored: 13791 matches. Fixture list refreshed: 2026-12-21 15:20 UTC.
 - Fixture file check: 179 rows, 98 in our leagues, 98 with odds, dates 2026-12-18 to 2026-12-21. Leagues in the file: E1:12 E2:12 E3:12 EC:12 SP2:11 E0:10 I1:10 I2:10.
 
 ## Words explained
