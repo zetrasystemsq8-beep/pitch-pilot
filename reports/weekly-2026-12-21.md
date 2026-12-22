@@ -1,12 +1,12 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-21 15:20 UTC. The bot has run 15 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-22 13:59 UTC. The bot has run 16 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 5 coming matches and priced 25 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
-- The most common reasons for saying no: expected profit too small (25); kick-off too close (5); chance too small (2); odds too long (2); model and bookmakers disagree too much (2).
+- This run looked at 3 coming matches and priced 15 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- The most common reasons for saying no: expected profit too small (15); model and bookmakers disagree too much (2); chance too small (2); odds too long (1).
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -24,21 +24,21 @@ None.
 None yet.
 
 ## Best candidates this run
-- **REJECT** Trabzonspor v Kocaelispor (Turkish Super Lig, 2026-12-21 17:00 UTC): under 2.5 goals at 2.29. kick-off is less than 2 hour away; expected profit 4.3% is below the 5% needed; the model and the market disagree by 20 points, which usually means the model is missing something.
-  - Why: expected goals 1.45 for Trabzonspor against 0.81 for Kocaelispor; model says 61%, market says 41% (margin removed), bot uses 46%; Elo ratings 1711 against 1537.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 20 points.
-- **REJECT** Rio Ave v Benfica (Portuguese Primeira Liga, 2026-12-21 18:45 UTC): home win at 15.88. odds of 15.88 are above the 8 limit (long shots are too unreliable); chance of 7% is below the 15% minimum; expected profit 4.0% is below the 5% needed.
-  - Why: expected goals 0.86 for Rio Ave against 2.56 for Benfica; model says 9%, market says 6% (margin removed), bot uses 7%; Elo ratings 1422 against 1839.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
-- **REJECT** Rio Ave v Benfica (Portuguese Primeira Liga, 2026-12-21 18:45 UTC): draw at 8.74. odds of 8.74 are above the 8 limit (long shots are too unreliable); chance of 12% is below the 15% minimum; expected profit 1.9% is below the 5% needed.
-  - Why: expected goals 0.86 for Rio Ave against 2.56 for Benfica; model says 15%, market says 11% (margin removed), bot uses 12%; Elo ratings 1422 against 1839.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
-- **REJECT** Trabzonspor v Kocaelispor (Turkish Super Lig, 2026-12-21 17:00 UTC): draw at 4.49. kick-off is less than 2 hour away; expected profit 1.1% is below the 5% needed.
-  - Why: expected goals 1.45 for Trabzonspor against 0.81 for Kocaelispor; model says 29%, market says 20% (margin removed), bot uses 23%; Elo ratings 1711 against 1537.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 8 points.
-- **REJECT** Rio Ave v Benfica (Portuguese Primeira Liga, 2026-12-21 18:45 UTC): under 2.5 goals at 3.62. expected profit 0.1% is below the 5% needed.
-  - Why: expected goals 0.86 for Rio Ave against 2.56 for Benfica; model says 34%, market says 26% (margin removed), bot uses 28%; Elo ratings 1422 against 1839.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 8 points.
+- **REJECT** Sp Braga v Academico Viseu (Portuguese Primeira Liga, 2026-12-22 18:45 UTC): away win at 6.46. expected profit 0.8% is below the 5% needed.
+  - Why: expected goals 1.86 for Sp Braga against 1.01 for Academico Viseu; model says 19%, market says 14% (margin removed), bot uses 16%; Elo ratings 1629 against 1516.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; only 14 recent games for one of the teams.
+- **REJECT** Olympiakos v AEK (Greek Super League, 2026-12-23 18:00 UTC): under 2.5 goals at 1.89. expected profit -0.4% is below the 5% needed; the model and the market disagree by 15 points, which usually means the model is missing something.
+  - Why: expected goals 1.26 for Olympiakos against 0.89 for AEK; model says 64%, market says 49% (margin removed), bot uses 53%; Elo ratings 1791 against 1764.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 15 points.
+- **REJECT** Olympiakos v AEK (Greek Super League, 2026-12-23 18:00 UTC): draw at 3.47. expected profit -2.9% is below the 5% needed.
+  - Why: expected goals 1.26 for Olympiakos against 0.89 for AEK; model says 33%, market says 26% (margin removed), bot uses 28%; Elo ratings 1791 against 1764.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 6 points.
+- **REJECT** Sp Braga v Academico Viseu (Portuguese Primeira Liga, 2026-12-22 18:45 UTC): under 2.5 goals at 2.22. expected profit -4.9% is below the 5% needed.
+  - Why: expected goals 1.86 for Sp Braga against 1.01 for Academico Viseu; model says 45%, market says 42% (margin removed), bot uses 43%; Elo ratings 1629 against 1516.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; only 14 recent games for one of the teams.
+- **REJECT** Sp Braga v Academico Viseu (Portuguese Primeira Liga, 2026-12-22 18:45 UTC): draw at 4.50. expected profit -5.3% is below the 5% needed.
+  - Why: expected goals 1.86 for Sp Braga against 1.01 for Academico Viseu; model says 22%, market says 21% (margin removed), bot uses 21%; Elo ratings 1629 against 1516.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; only 14 recent games for one of the teams.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -47,8 +47,8 @@ None yet.
 - Hit rate: n/a. Average odds: n/a
 - Cautious estimate of the yield (95% sure it is at least this): not enough data yet
 - Price versus the closing odds (positive is good): not enough data yet
-- Forecast quality on 99 finished matches: Brier 0.580, log loss 0.973, picked the right result 47% of the time.
-- Against the bookmakers on the 99 matches that had odds: model log loss 0.973, bookmakers 0.956 (lower wins).
+- Forecast quality on 188 finished matches: Brier 0.579, log loss 0.970, picked the right result 49% of the time.
+- Against the bookmakers on the 188 matches that had odds: model log loss 0.970, bookmakers 0.947 (lower wins).
 - Checks that must all pass before the strategy counts as proven:
   - not yet: enough settled bets (0 of the 300 needed)
   - not yet: the bets made money (total profit is above zero)
@@ -83,8 +83,8 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13791 matches. Fixture list refreshed: 2026-12-21 15:20 UTC.
-- Fixture file check: 179 rows, 98 in our leagues, 98 with odds, dates 2026-12-18 to 2026-12-21. Leagues in the file: E1:12 E2:12 E3:12 EC:12 SP2:11 E0:10 I1:10 I2:10.
+- Results stored: 13889 matches. Fixture list refreshed: 2026-12-22 13:59 UTC.
+- Fixture file check: 10 rows, 3 in our leagues, 3 with odds, dates 2026-12-22 to 2026-12-23. Leagues in the file: P1:2 SC1:2 SC2:2 SC3:2 E2:1 G1:1.
 
 ## Words explained
 - **Paper trading:** Practice only. The bot uses pretend money and never touches a bookmaker, so nothing here can win or lose real money.
