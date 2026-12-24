@@ -1,12 +1,11 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-23 13:48 UTC. The bot has run 17 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-24 13:52 UTC. The bot has run 18 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 1 coming matches and priced 5 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
-- The most common reasons for saying no: expected profit too small (5); model and bookmakers disagree too much (2).
+- This run looked at 0 coming matches and priced 0 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -24,21 +23,7 @@ None.
 None yet.
 
 ## Best candidates this run
-- **REJECT** Olympiakos v AEK (Greek Super League, 2026-12-23 18:00 UTC): under 2.5 goals at 1.89. expected profit -0.3% is below the 5% needed; the model and the market disagree by 15 points, which usually means the model is missing something.
-  - Why: expected goals 1.25 for Olympiakos against 0.89 for AEK; model says 64%, market says 49% (margin removed), bot uses 53%; Elo ratings 1791 against 1764.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 15 points.
-- **REJECT** Olympiakos v AEK (Greek Super League, 2026-12-23 18:00 UTC): draw at 3.47. expected profit -2.8% is below the 5% needed.
-  - Why: expected goals 1.25 for Olympiakos against 0.89 for AEK; model says 33%, market says 26% (margin removed), bot uses 28%; Elo ratings 1791 against 1764.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 6 points.
-- **REJECT** Olympiakos v AEK (Greek Super League, 2026-12-23 18:00 UTC): away win at 3.88. expected profit -8.5% is below the 5% needed.
-  - Why: expected goals 1.25 for Olympiakos against 0.89 for AEK; model says 24%, market says 24% (margin removed), bot uses 24%; Elo ratings 1791 against 1764.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
-- **REJECT** Olympiakos v AEK (Greek Super League, 2026-12-23 18:00 UTC): home win at 1.83. expected profit -11.4% is below the 5% needed.
-  - Why: expected goals 1.25 for Olympiakos against 0.89 for AEK; model says 44%, market says 50% (margin removed), bot uses 48%; Elo ratings 1791 against 1764.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 6 points.
-- **REJECT** Olympiakos v AEK (Greek Super League, 2026-12-23 18:00 UTC): over 2.5 goals at 1.82. expected profit -14.0% is below the 5% needed; the model and the market disagree by 15 points, which usually means the model is missing something.
-  - Why: expected goals 1.25 for Olympiakos against 0.89 for AEK; model says 36%, market says 51% (margin removed), bot uses 47%; Elo ratings 1791 against 1764.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 15 points.
+No matches with usable odds were found.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -47,8 +32,8 @@ None yet.
 - Hit rate: n/a. Average odds: n/a
 - Cautious estimate of the yield (95% sure it is at least this): not enough data yet
 - Price versus the closing odds (positive is good): not enough data yet
-- Forecast quality on 188 finished matches: Brier 0.579, log loss 0.970, picked the right result 49% of the time.
-- Against the bookmakers on the 188 matches that had odds: model log loss 0.970, bookmakers 0.947 (lower wins).
+- Forecast quality on 191 finished matches: Brier 0.576, log loss 0.964, picked the right result 50% of the time.
+- Against the bookmakers on the 191 matches that had odds: model log loss 0.964, bookmakers 0.943 (lower wins).
 - Checks that must all pass before the strategy counts as proven:
   - not yet: enough settled bets (0 of the 300 needed)
   - not yet: the bets made money (total profit is above zero)
@@ -58,17 +43,17 @@ None yet.
   - passed: losses stay small (the biggest fall from the peak stays under 25%)
 
 ## Model health (backtest on past matches)
-Tested 6357 past matches in time order (3212 for validation, 3145 unseen test). Model version dc-elo-3, run 2026-12-17 13:03.
+Tested 6440 past matches in time order (3295 for validation, 3145 unseen test). Model version dc-elo-3, run 2026-12-24 13:52.
 
 | Model version | Test: forecast score (log loss) | Bookmakers on the same matches | Test: simulated bets | Test: yield |
 |---|---|---|---|---|
-| goals model only | 0.994 | 0.979 | 2649 | -10.3% |
-| goals model + Elo | 0.992 | 0.979 | 2516 | -11.4% |
-| live setting (goals + Elo + market) | 0.992 | 0.979 | 55 | -33.8% |
+| goals model only | 0.992 | 0.976 | 2662 | -11.4% |
+| goals model + Elo | 0.990 | 0.976 | 2528 | -12.8% |
+| live setting (goals + Elo + market) | 0.990 | 0.976 | 52 | -30.0% |
 
 Best on the validation period: live setting (goals + Elo + market).
 On the unseen test matches the live setting forecast WORSE than the bookmakers. Its bets should not be trusted until that changes.
-Only 55 simulated test bets: too few to say anything about profit.
+Only 52 simulated test bets: too few to say anything about profit.
 
 - Past odds are an average of several bookmakers, not a price anyone was sure to get.
 - No injury, suspension or line-up information is available, so the model cannot see them.
@@ -83,7 +68,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13889 matches. Fixture list refreshed: 2026-12-23 13:48 UTC.
+- Results stored: 13892 matches. Fixture list refreshed: 2026-12-24 13:52 UTC.
 - Fixture file check: 10 rows, 3 in our leagues, 3 with odds, dates 2026-12-22 to 2026-12-23. Leagues in the file: P1:2 SC1:2 SC2:2 SC3:2 E2:1 G1:1.
 
 ## Words explained
