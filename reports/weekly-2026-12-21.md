@@ -1,12 +1,12 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-25 13:45 UTC. The bot has run 19 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-26 13:01 UTC. The bot has run 20 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 41 coming matches and priced 205 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
-- The most common reasons for saying no: expected profit too small (203); model and bookmakers disagree too much (9); chance too small (7); odds too long (4).
+- This run looked at 37 coming matches and priced 185 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- The most common reasons for saying no: expected profit too small (183); kick-off too close (95); model and bookmakers disagree too much (9); chance too small (6); odds too long (4).
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -36,7 +36,7 @@ None yet.
 - **REJECT** Genk v Lommel SK (Belgian Pro League, 2026-12-27 15:00 UTC): away win at 6.82. expected profit 4.1% is below the 5% needed.
   - Why: expected goals 1.81 for Genk against 1.01 for Lommel SK; model says 20%, market says 14% (margin removed), bot uses 15%; Elo ratings 1577 against 1504.
   - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 7 points.
-- **REJECT** Standard v St. Gilloise (Belgian Pro League, 2026-12-26 19:45 UTC): under 2.5 goals at 2.22. expected profit 3.2% is below the 5% needed; the model and the market disagree by 18 points, which usually means the model is missing something.
+- **REJECT** Standard v St. Gilloise (Belgian Pro League, 2026-12-26 19:45 UTC): under 2.5 goals at 2.22. expected profit 3.1% is below the 5% needed; the model and the market disagree by 18 points, which usually means the model is missing something.
   - Why: expected goals 0.68 for Standard against 1.59 for St. Gilloise; model says 60%, market says 42% (margin removed), bot uses 46%; Elo ratings 1520 against 1811.
   - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 18 points.
 
@@ -83,7 +83,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13892 matches. Fixture list refreshed: 2026-12-25 13:45 UTC.
+- Results stored: 13892 matches. Fixture list refreshed: 2026-12-26 13:01 UTC.
 - Fixture file check: 96 rows, 41 in our leagues, 41 with odds, dates 2026-12-26 to 2026-12-28. Leagues in the file: E1:12 E2:12 E3:12 EC:12 E0:10 I2:10 B1:9 SC0:6.
 
 ## Words explained
