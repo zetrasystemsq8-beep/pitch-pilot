@@ -1,12 +1,12 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-26 13:01 UTC. The bot has run 20 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-27 13:15 UTC. The bot has run 21 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 37 coming matches and priced 185 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
-- The most common reasons for saying no: expected profit too small (183); kick-off too close (95); model and bookmakers disagree too much (9); chance too small (6); odds too long (4).
+- This run looked at 10 coming matches and priced 50 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- The most common reasons for saying no: expected profit too small (49); kick-off too close (10); model and bookmakers disagree too much (5); chance too small (3); odds too long (2).
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -24,21 +24,21 @@ None.
 None yet.
 
 ## Best candidates this run
-- **REJECT** Hull v Liverpool (English Premier League, 2026-12-26 17:30 UTC): home win at 5.44. the model and the market disagree by 15 points, which usually means the model is missing something.
-  - Why: expected goals 1.27 for Hull against 1.49 for Liverpool; model says 32%, market says 17% (margin removed), bot uses 21%; Elo ratings 1557 against 1640.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 15 points.
 - **REJECT** Porto v Nacional (Portuguese Primeira Liga, 2026-12-28 20:45 UTC): draw at 9.53. odds of 9.53 are above the 8 limit (long shots are too unreliable); chance of 11% is below the 15% minimum.
   - Why: expected goals 2.29 for Porto against 0.65 for Nacional; model says 16%, market says 10% (margin removed), bot uses 11%; Elo ratings 1838 against 1441.
   - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 6 points.
 - **REJECT** Porto v Nacional (Portuguese Primeira Liga, 2026-12-28 20:45 UTC): under 2.5 goals at 3.15. expected profit 4.2% is below the 5% needed; the model and the market disagree by 14 points, which usually means the model is missing something.
   - Why: expected goals 2.29 for Porto against 0.65 for Nacional; model says 44%, market says 30% (margin removed), bot uses 33%; Elo ratings 1838 against 1441.
   - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 14 points.
-- **REJECT** Genk v Lommel SK (Belgian Pro League, 2026-12-27 15:00 UTC): away win at 6.82. expected profit 4.1% is below the 5% needed.
+- **REJECT** Genk v Lommel SK (Belgian Pro League, 2026-12-27 15:00 UTC): away win at 6.82. kick-off is less than 2 hour away; expected profit 4.1% is below the 5% needed.
   - Why: expected goals 1.81 for Genk against 1.01 for Lommel SK; model says 20%, market says 14% (margin removed), bot uses 15%; Elo ratings 1577 against 1504.
   - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 7 points.
-- **REJECT** Standard v St. Gilloise (Belgian Pro League, 2026-12-26 19:45 UTC): under 2.5 goals at 2.22. expected profit 3.1% is below the 5% needed; the model and the market disagree by 18 points, which usually means the model is missing something.
-  - Why: expected goals 0.68 for Standard against 1.59 for St. Gilloise; model says 60%, market says 42% (margin removed), bot uses 46%; Elo ratings 1520 against 1811.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 18 points.
+- **REJECT** Genk v Lommel SK (Belgian Pro League, 2026-12-27 15:00 UTC): under 2.5 goals at 2.87. kick-off is less than 2 hour away; expected profit 2.9% is below the 5% needed; the model and the market disagree by 14 points, which usually means the model is missing something.
+  - Why: expected goals 1.81 for Genk against 1.01 for Lommel SK; model says 47%, market says 32% (margin removed), bot uses 36%; Elo ratings 1577 against 1504.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 14 points.
+- **REJECT** Coventry v Chelsea (English Premier League, 2026-12-27 14:00 UTC): home win at 4.62. kick-off is less than 2 hour away; expected profit 0.7% is below the 5% needed.
+  - Why: expected goals 1.32 for Coventry against 2.09 for Chelsea; model says 26%, market says 20% (margin removed), bot uses 22%; Elo ratings 1453 against 1545.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -83,7 +83,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13892 matches. Fixture list refreshed: 2026-12-26 13:01 UTC.
+- Results stored: 13892 matches. Fixture list refreshed: 2026-12-27 13:15 UTC.
 - Fixture file check: 96 rows, 41 in our leagues, 41 with odds, dates 2026-12-26 to 2026-12-28. Leagues in the file: E1:12 E2:12 E3:12 EC:12 E0:10 I2:10 B1:9 SC0:6.
 
 ## Words explained
