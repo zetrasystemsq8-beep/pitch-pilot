@@ -1,12 +1,12 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-29 14:59 UTC. The bot has run 23 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-30 14:19 UTC. The bot has run 24 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 31 coming matches and priced 155 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
-- The most common reasons for saying no: expected profit too small (153); model and bookmakers disagree too much (6); chance too small (4); odds too long (2).
+- This run looked at 14 coming matches and priced 70 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- The most common reasons for saying no: expected profit too small (70); chance too small (3); odds too long (2).
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -24,21 +24,21 @@ None.
 None yet.
 
 ## Best candidates this run
-- **REJECT** Hull v Leeds (English Premier League, 2026-12-29 19:30 UTC): home win at 4.56. the model and the market disagree by 18 points, which usually means the model is missing something.
-  - Why: expected goals 1.23 for Hull against 1.10 for Leeds; model says 39%, market says 21% (margin removed), bot uses 25%; Elo ratings 1558 against 1575.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 18 points.
-- **REJECT** Benfica v Sp Lisbon (Portuguese Primeira Liga, 2026-12-29 20:45 UTC): away win at 4.48. the model and the market disagree by 12 points, which usually means the model is missing something.
-  - Why: expected goals 1.68 for Benfica against 1.54 for Sp Lisbon; model says 33%, market says 21% (margin removed), bot uses 24%; Elo ratings 1843 against 1823.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 12 points.
-- **REJECT** Burnley v Lincoln (English Championship, 2026-12-29 19:45 UTC): home win at 2.20. expected profit 2.5% is below the 5% needed; the model and the market disagree by 16 points, which usually means the model is missing something.
-  - Why: expected goals 1.80 for Burnley against 0.86 for Lincoln; model says 59%, market says 43% (margin removed), bot uses 47%; Elo ratings 1524 against 1444.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 16 points.
-- **REJECT** Middlesbrough v Bolton (English Championship, 2026-12-29 19:45 UTC): away win at 6.68. expected profit 1.9% is below the 5% needed.
-  - Why: expected goals 2.18 for Middlesbrough against 1.19 for Bolton; model says 19%, market says 14% (margin removed), bot uses 15%; Elo ratings 1619 against 1508.
+- **REJECT** Man United v Sunderland (English Premier League, 2026-12-30 19:30 UTC): away win at 5.36. expected profit 1.1% is below the 5% needed.
+  - Why: expected goals 1.66 for Man United against 1.06 for Sunderland; model says 23%, market says 18% (margin removed), bot uses 19%; Elo ratings 1534 against 1493.
   - Uncertain: injuries, suspensions and line-ups are not visible to this model.
-- **REJECT** West Brom v Preston (English Championship, 2026-12-29 19:45 UTC): under 2.5 goals at 2.10. expected profit 1.5% is below the 5% needed; the model and the market disagree by 15 points, which usually means the model is missing something.
-  - Why: expected goals 1.52 for West Brom against 0.79 for Preston; model says 60%, market says 45% (margin removed), bot uses 48%; Elo ratings 1579 against 1401.
-  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 15 points.
+- **REJECT** Fulham v Arsenal (English Premier League, 2026-12-30 19:30 UTC): draw at 4.36. expected profit 0.3% is below the 5% needed.
+  - Why: expected goals 0.81 for Fulham against 1.58 for Arsenal; model says 28%, market says 21% (margin removed), bot uses 23%; Elo ratings 1473 against 1768.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 6 points.
+- **REJECT** Kilmarnock v Falkirk (Scottish Premiership, 2026-12-30 19:45 UTC): away win at 3.10. expected profit 0.2% is below the 5% needed.
+  - Why: expected goals 1.42 for Kilmarnock against 1.44 for Falkirk; model says 39%, market says 30% (margin removed), bot uses 32%; Elo ratings 1425 against 1516.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 9 points.
+- **REJECT** Aberdeen v Motherwell (Scottish Premiership, 2026-12-30 19:45 UTC): away win at 2.99. expected profit -0.0% is below the 5% needed.
+  - Why: expected goals 1.23 for Aberdeen against 1.37 for Motherwell; model says 41%, market says 31% (margin removed), bot uses 33%; Elo ratings 1433 against 1520.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 10 points.
+- **REJECT** Fulham v Arsenal (English Premier League, 2026-12-30 19:30 UTC): under 2.5 goals at 2.04. expected profit -0.8% is below the 5% needed.
+  - Why: expected goals 0.81 for Fulham against 1.58 for Arsenal; model says 57%, market says 46% (margin removed), bot uses 49%; Elo ratings 1473 against 1768.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 11 points.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -83,7 +83,7 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13933 matches. Fixture list refreshed: 2026-12-29 14:59 UTC.
+- Results stored: 13933 matches. Fixture list refreshed: 2026-12-30 14:19 UTC.
 - Fixture file check: 58 rows, 31 in our leagues, 31 with odds, dates 2026-12-29 to 2026-12-30. Leagues in the file: E1:12 E2:12 E3:12 E0:10 SC0:6 EC:3 P1:3.
 
 ## Words explained
