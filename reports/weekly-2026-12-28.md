@@ -1,11 +1,12 @@
 # PitchPilot report
 
-**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2026-12-31 14:31 UTC. The bot has run 25 times.
+**PRACTICE ONLY (PAPER TRADING ONLY).** No bookmaker account and no real money is used. Pretend bets use bookmaker average odds that a real bettor might not get. Last run: 2027-01-01 14:57 UTC. The bot has run 26 times.
 
 ## In plain words
 - Your pretend bankroll is ₦1,000. You started with ₦1,000, so that is +0.0%.
 - 0 bets are open (waiting for the match). 0 bets have finished: 0 won, 0 lost.
-- This run looked at 0 coming matches and priced 0 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- This run looked at 60 coming matches and priced 300 possible bets. **NO QUALIFIED OPPORTUNITY** this run: nothing passed every check, so nothing was bet. That is normal and correct.
+- The most common reasons for saying no: expected profit too small (295); kick-off too close (50); chance too small (17); model and bookmakers disagree too much (13); odds too long (10).
 - **The bot is not betting yet:** the model is not validated (on unseen matches the model forecasts worse than the bookmakers). It keeps predicting and scoring itself so the evidence builds up. Settings are never loosened automatically.
 - Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.
 
@@ -23,7 +24,21 @@ None.
 None yet.
 
 ## Best candidates this run
-No matches with usable odds were found.
+- **REJECT** Real Madrid v Getafe (Spanish La Liga, 2027-01-03 15:15 UTC): draw at 11.25. odds of 11.25 are above the 8 limit (long shots are too unreliable); chance of 11% is below the 15% minimum.
+  - Why: expected goals 2.16 for Real Madrid against 0.53 for Getafe; model says 17%, market says 8% (margin removed), bot uses 11%; Elo ratings 1795 against 1447.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 9 points.
+- **REJECT** Real Madrid v Getafe (Spanish La Liga, 2027-01-03 15:15 UTC): under 2.5 goals at 3.36. the model and the market disagree by 22 points, which usually means the model is missing something.
+  - Why: expected goals 2.16 for Real Madrid against 0.53 for Getafe; model says 49%, market says 28% (margin removed), bot uses 33%; Elo ratings 1795 against 1447.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 22 points.
+- **REJECT** Espanol v Barcelona (Spanish La Liga, 2027-01-02 20:00 UTC): draw at 7.93. chance of 14% is below the 15% minimum.
+  - Why: expected goals 0.99 for Espanol against 2.31 for Barcelona; model says 19%, market says 12% (margin removed), bot uses 14%; Elo ratings 1497 against 1876.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 7 points.
+- **REJECT** Espanol v Barcelona (Spanish La Liga, 2027-01-02 20:00 UTC): home win at 12.63. odds of 12.63 are above the 8 limit (long shots are too unreliable); chance of 8% is below the 15% minimum.
+  - Why: expected goals 0.99 for Espanol against 2.31 for Barcelona; model says 11%, market says 7% (margin removed), bot uses 8%; Elo ratings 1497 against 1876.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model.
+- **REJECT** Como v Lecce (Italian Serie A, 2027-01-03 14:00 UTC): under 2.5 goals at 2.61. the model and the market disagree by 18 points, which usually means the model is missing something.
+  - Why: expected goals 1.87 for Como against 0.64 for Lecce; model says 54%, market says 36% (margin removed), bot uses 40%; Elo ratings 1677 against 1393.
+  - Uncertain: injuries, suspensions and line-ups are not visible to this model; model and market differ by 18 points.
 
 ## Scorecard: is the strategy any good?
 **Too early to judge: 0 settled bets so far, and at least 300 are needed before the results mean anything.**
@@ -68,8 +83,8 @@ Tried 36 combinations on the validation period, then checked the winner once on 
 ## Data health
 - Covered: English Premier League, English Championship, Spanish La Liga, Italian Serie A, German Bundesliga, French Ligue 1, Dutch Eredivisie, Belgian Pro League, Portuguese Primeira Liga, Turkish Super Lig, Scottish Premiership, Greek Super League. Source: football-data.co.uk (free results and odds files).
 - Not covered: Champions League, Europa League, Conference League, African competitions, corners and cards markets, injuries, suspensions, line-ups and expected goals. This free source does not provide them, so the bot does not pretend to know them.
-- Results stored: 13964 matches. Fixture list refreshed: 2026-12-31 14:31 UTC.
-- Fixture file check: 58 rows, 31 in our leagues, 31 with odds, dates 2026-12-29 to 2026-12-30. Leagues in the file: E1:12 E2:12 E3:12 E0:10 SC0:6 EC:3 P1:3.
+- Results stored: 13964 matches. Fixture list refreshed: 2027-01-01 14:57 UTC.
+- Fixture file check: 132 rows, 61 in our leagues, 61 with odds, dates 2027-01-01 to 2027-01-04. Leagues in the file: E1:12 E2:12 E3:12 EC:12 SP2:11 E0:10 I1:10 SP1:10.
 
 ## Words explained
 - **Paper trading:** Practice only. The bot uses pretend money and never touches a bookmaker, so nothing here can win or lose real money.
